@@ -1,0 +1,44 @@
+project:
+  name: BankGraph
+  version: "0.1.0"
+  environment: development
+
+data_generation:
+  seed: 42
+  locale: en_GB
+  currency: GBP
+
+  customers: 10000
+  duplicate_customers: 1000
+  accounts: 15000
+  transactions: 100000
+  addresses: 8000
+  branches: 50
+
+  missing_value_rate: 0.02
+  invalid_transaction_rate: 0.01
+  risk_scenario_count: 200
+
+paths:
+  bronze: data/bronze
+  silver: data/silver
+  gold: data/gold
+  quarantine: data/quarantine
+  ground_truth: data/ground_truth
+
+spark:
+  app_name: BankGraph
+  master: "local[2]"
+  driver_memory: "1g"
+  shuffle_partitions: 8
+
+entity_resolution:
+  auto_match_threshold: 90
+  review_threshold: 70
+
+  weights:
+    name: 25
+    date_of_birth: 25
+    phone: 20
+    email: 15
+    postcode: 15
